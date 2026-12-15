@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Borel reducibility between truth-table and Turing equivalence · Zirun Nie</title>
+<meta name="description" content="A positive answer to the Adams–Kechris question about coanalytic equivalence relations and Borel bireducibility. A single family realizes any Σ¹₂ quasi-order inside the truth-table to Turing interval.">
+<meta name="citation_title" content="Borel reducibility between truth-table and Turing equivalence">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/15">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/projective-borel-reducibility/paper.pdf">
+<link rel="canonical" href="https://ghoulrabbit.github.io/projective-borel-reducibility/">
+<style>
+html{background:white;color:#181818}body{max-width:46rem;margin:clamp(1.5rem,5vw,4rem) auto;padding:0 min(6vw,2rem);font:1.12rem/1.58 Georgia,serif}
+h1,h2{line-height:1.18;text-wrap:balance}h1{font-size:clamp(1.8rem,5vw,2.5rem);margin-bottom:.5em}h2{font-size:1.35em;margin:1.55em 0 .6em}
+a{color:#1b4666;text-underline-offset:3px}a,pre,p{overflow-wrap:anywhere}p{margin:.55rem 0 1rem}nav{display:flex;flex-wrap:wrap;column-gap:1.4rem;row-gap:.4em;padding:1em 0;border-block:1px solid #ddd}
+[lang=zh-CN]{line-height:1.85}pre{font:1rem/1.5 Georgia,serif;white-space:pre-wrap}
+</style>
+</head>
+<body><main>
+<header><h1>Borel reducibility between truth-table and Turing equivalence</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version 1.0</p>
+<nav><a href="paper.pdf">Paper (PDF)</a><a href="https://github.com/GhoulRabbit/projective-borel-reducibility/blob/v1.0/paper.tex">TeX source</a><a href="https://github.com/GhoulRabbit/projective-borel-reducibility/tree/v1.0">Repository</a><a href="#cite">Citation</a></nav></header>
+<h2>Can Borel bireducibility represent every coanalytic equivalence relation?</h2><p>Yes. Each input receives a countable Borel equivalence relation. Two inputs are equivalent precisely when their assigned relations reduce to one another. Theorem 1.2 gives the directed version for every Σ¹₂ quasi-order.</p><p>The graphs form a joint Fσ set. Each member is weakly universal and lies by inclusion between truth-table and Turing equivalence. Distinct members intersect in truth-table equivalence. Theorem 1.4 allows separate control of inclusion.</p>
+<section lang="zh-CN"><h2>Adams 和 Kechris 在 2000 年论文第 941 页 §7(iii) 问，所有余解析等价关系、甚至所有 Σ¹₂ 等价关系，能否 Borel 归约到可数 Borel 等价关系之间的双向 Borel 归约关系？</h2><p>
+
+定理 1.2 给每个输入点指定一个关系，使任意两点之间的比较都由这两个关系之间的 Borel 归约刻画。它还处理有方向的 Σ¹₂ 拟序。所得关系都在真值表等价与图灵等价的包含区间内，彼此的交恰好是真值表等价。定理 1.4 允许同时独立指定包含序和归约序。定理 1.1 回答弱普适可数 Borel 等价关系能否在 ZFC 下有连续统大小反链的问题。</p></section>
+<h2>Relation to earlier work</h2><p>Adams and Kechris proved completeness of the set of pairs of codes. In §7(iii), p. 941, they asked for a single assignment working for every comparison at once. The witness to a particular comparison may still depend on that pair.</p><p><a href="https://doi.org/10.1090/S0894-0347-00-00341-6">Adams and Kechris</a> · <a href="https://sites.math.unt.edu/~sgao/pub/paper11.pdf#page=11">Gao, p. 873</a> · <a href="https://github.com/GhoulRabbit/projective-borel-reducibility/blob/v1.0/verification.md">Verification notes</a> · <a href="https://github.com/GhoulRabbit/projective-borel-reducibility/blob/v1.0/verify.py">Finite tests</a></p>
+<h2>Verification and scope</h2><p>The proofs use ZFC. The program checks finite instances of the decoding, paths, order comparisons and file digests.</p><p>Astra selected the problem, developed the proofs, checked the literature and wrote the paper. The acknowledgment describes contributions from the author and other Codex sessions.</p>
+<h2 id="cite">Citation</h2><pre>Zirun Nie. Borel reducibility between truth-table and Turing equivalence. Preprint, version 1.0, 15 December 2026. https://github.com/GhoulRabbit/projective-borel-reducibility/tree/v1.0</pre>
+<p><a href="https://github.com/GhoulRabbit/projective-borel-reducibility/blob/v1.0/CITATION.cff">Citation file</a> · <a href="https://github.com/GhoulRabbit/projective-borel-reducibility/blob/v1.0/paper.pdf">Versioned PDF</a></p>
+</main></body>
+</html>

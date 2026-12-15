@@ -1,0 +1,736 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TT}{\mathrm{tt}}
+\newcommand{\WT}{\mathrm{wtt}}
+\newcommand{\T}{\mathrm{T}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\X}{2^{\N}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eqv}[1]{\mathord{\equiv_{#1}}}
+\newcommand{\borel}{\leq_{\mathrm B}}
+\newcommand{\strictB}{<_{\mathrm B}}
+\newcommand{\sat}[2]{[#1]_{#2}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\restr}{\mathbin{\upharpoonright}}
+\newcommand{\Nn}{\N^{\N}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\hypersetup{pdftitle={Borel reducibility between truth-table and Turing equivalence},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{18bp}{22bp}\selectfont\bfseries Borel reducibility between truth-table\\and Turing equivalence\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Borel reducibility realizes every $\symbfup{\Sigma}^1_2$ quasi-order between truth-table and Turing equivalence, answering a question of Adams and Kechris. The realizing family has joint $F_\sigma$ graph and distinct members intersect exactly in truth-table equivalence. Alternatively one can prescribe the inclusion order independently, allowing every inclusion order of an injectively indexed Borel family. All the relations are weakly universal and can agree on a common dense $G_\delta$ set conull for any prescribed countable family of probability measures. We extend a decoding argument of Steifer and Kjos-Hanssen to finite lists of classes and classify reductions on cones by eventual domination of use bounds. To represent a projective comparison we retain every proposed witness but test it only against reals computed by the input. A failed witness excludes a Turing cone that the range of the resulting countable-to-one Borel homomorphism must meet.
+
+\section{Two orders on equivalence relations}
+
+If $E\subseteq F$, the identity sends $E$-equivalent points to $F$-equivalent points. It may identify many distinct $E$-classes. Can a different map keep these classes apart? We consider this question between two familiar equivalence relations on Cantor space $\X$. A truth-table computation specifies its finite list of queries before reading any answers. A Turing computation can use the answers to decide where to look next.
+
+For equivalence relations on standard Borel spaces, a \emph{Borel homomorphism} from $E$ to $F$ is a Borel map preserving equivalence. A \emph{Borel reduction} also reflects equivalence. We write $E\borel F$ if a reduction exists and $E\strictB F$ if in addition no reduction exists in the other direction. An equivalence relation is \emph{countable Borel} if its graph is Borel and every class is countable. Such a relation $F$ is \emph{weakly universal} if every countable Borel equivalence relation admits a countable-to-one Borel homomorphism to $F$. Universality requires a Borel reduction. A homomorphism is \emph{finite-to-one on classes} if each target class receives only finitely many source classes. This is a restriction on the induced map of quotients.
+
+Adams \cite{Adams} constructed two countable Borel equivalence relations that are nested by inclusion and incomparable under Borel reducibility. For weakly universal relations, Thomas \cite[Theorems 1.2 and 4.5]{Thomas} proved under Martin's conjecture that there are continuum many pairwise Borel incomparable examples. His examples are products of Turing equivalence with orbit relations. We obtain the antichain conclusion in ZFC and prescribe the inclusion order at the same time.
+
+\begin{theorem}\label{th:main}
+Given countably many Borel probability measures on $\X$, there is a Borel family $(F_S)_{S\subseteq\N}$ of weakly universal countable Borel equivalence relations on $\X$ such that
+\begin{align*}
+ \eqv{\TT}=F_{\varnothing}\subseteq F_S&\subseteq\eqv{\T},\\
+ F_S\subseteq F_U &\iff S\subseteq U,\\
+ F_S\borel F_U &\iff S=U .
+\end{align*}
+The joint graph $\{(S,x,y):x\,F_S\,y\}$ is $F_\sigma$. All $F_S$ agree with truth-table equivalence on a common dense $G_\delta$ set of full measure for all the given measures. Every $F_S$ is Borel incomparable with Turing equivalence. For $S\ne U$ there is no Borel homomorphism from $F_S$ to $F_U$ finite-to-one on classes.
+\end{theorem}
+
+Taking $S$ to range over the lower cuts of an enumeration of the rationals gives a chain of strict inclusions indexed by the real line, all its members pairwise incomparable under Borel reducibility.
+
+Which quasi-orders can Borel reducibility itself realize? Adams and Kechris \cite[Theorems 1 and 2]{AK} embedded inclusion of Borel sets into Borel reducibility of countable Borel equivalence relations. They also established $\symbfup{\Sigma}^1_2$-completeness of reducibility and bireducibility as sets of pairs of codes. In that statement a reduction can choose both codes as a function of the pair being tested. Representing an equivalence relation asks for a single choice of code for each point, to work against every other point. Gao \cite[Theorem 3]{Gao} proved this for analytic equivalence relations. Adams and Kechris \cite[Section 7(iii), p.~941]{AK} asked whether every coanalytic, or even every $\symbfup{\Sigma}^1_2$, equivalence relation admits such a representation by Borel bireducibility.
+
+A quasi-order is a reflexive, transitive relation. A $\symbfup{\Sigma}^1_2$ relation is a projection of a coanalytic set. We realize every quasi-order of this complexity, with one family representing all its comparisons at once. Taking the quasi-order to be symmetric answers both parts of the question.
+
+\begin{theorem}\label{th:analytic}
+Let $\preceq$ be a $\symbfup{\Sigma}^1_2$ quasi-order on a Polish space $X$. Given countably many Borel probability measures on $\X$, there are weakly universal countable Borel equivalence relations $(G_t)_{t\in X}$ on $\X$ with joint $F_\sigma$ graph in $X\times(\X)^2$ such that
+\begin{align*}
+  \eqv{\TT}\ &\subseteq G_t\subseteq\ \eqv{\T},\\
+  G_t\cap G_v &=\ \eqv{\TT}\qquad(t\ne v),\\
+  G_t\borel G_v &\iff t\preceq v .
+\end{align*}
+The last equivalence still holds if we replace reducibility by the existence of a Borel homomorphism finite-to-one on classes. Each $G_t$ lies strictly above truth-table equivalence under Borel reducibility and is Borel incomparable with Turing equivalence. All $G_t$ agree with truth-table equivalence on a common dense $G_\delta$ set conull for the given measures.
+\end{theorem}
+
+The assertion is uniform at the level of codes. Write the joint $F_\sigma$ graph as a countable union of closed sets in $X\times(\X)^2$. The map taking $t$ to the sequence of their compact sections is Borel in the hyperspace coding. Indeed, meeting an open set reduces to countably many tests of meeting compact sets, each a closed condition on $t$. For precisely the codes of Adams and Kechris, transport the family to $\Nn$ by a fixed Borel isomorphism and apply \cite[Section 5, property (iv), p.~931]{AK} to the joint graph. Either way $t\mapsto G_t$ gives a Borel reduction of the prescribed quasi-order to reducibility on codes. A reduction between two particular members may use a witness for that comparison.
+
+Even the comparison of the endpoints requires an obstruction to arbitrary Borel reductions.
+\begin{corollary}\label{cor:end}
+Truth-table equivalence and weak truth-table equivalence are each Borel incomparable with Turing equivalence. For each of these three equivalence relations, the disjoint sum of two copies does not Borel reduce to one copy.
+\end{corollary}
+Marks \cite[Theorem 1.6(5)]{Marks} proved failure of \emph{uniform} universality for all three relations. Steifer \cite{Steifer} proved failure of ordinary universality for Turing equivalence. Kjos-Hanssen \cite{KH} showed that every countable-to-one Borel homomorphism from Turing equivalence to itself computes its input on a cone. His work on automorphisms \cite[Section 6]{Rigidity} also treats the distinction between total tables and partial computations with bounded use. Our argument keeps track of precisely how much of the output oracle a decoder reads. For truth tables it has to give a total table even for answers that could never occur in a correct computation.
+
+To see why the distinction matters, suppose a correspondence paired a real $x$ with a real $y$ so that
+\[
+                 \{u:u\leq_{\T}x\}=\{u:u\leq_{\TT}y\}.
+\]
+If $x$ computes the halting problem, this is impossible. First $x$ computes $y$. Given the index $e$ of a proposed truth-table procedure, $x$ can decide whether it produces a table on input $e$. If it does, $x$ can evaluate that table on $y$ and reverse the answer. This defines an $x$-computable real outside the right side. When both sides use truth tables, we must decide in advance how many bits of $y$ to read. We use a function that escapes every permitted bound on the target side. The main point is to force equality of the two ideals from a Borel reduction with no effectiveness requirement.
+
+These constructions leave open whether one can prescribe \emph{both} orders on a single family. Say that a quasi-order on a Polish space $X$ is given by \emph{inclusion of Borel sections} if there is a Borel set $U\subseteq X\times Y$, with $Y$ Polish, such that
+\[
+                    t\sqsubseteq v\quad\Longleftrightarrow\quad U_t\subseteq U_v,
+       \qquad U_t=\{y:(t,y)\in U\}.
+\]
+For a partial order the sections are necessarily distinct. Every Borel partial order has such a presentation by its principal lower sets. The condition is also necessary for the inclusion order of an injectively indexed Borel family of equivalence relations, by taking their graphs as sections.
+
+\begin{theorem}\label{th:both}
+Let $\sqsubseteq$ be a partial order on a Polish space $X$ given by inclusion of Borel sections. Independently let $\preceq$ be any $\symbfup{\Sigma}^1_2$ quasi-order on $X$. Given countably many Borel probability measures on $\X$, there is a Borel family $(K_t)_{t\in X}$ of weakly universal countable Borel equivalence relations on $\X$ with
+\begin{align*}
+             \eqv{\TT}\ &\subseteq K_t \subseteq\ \eqv{\T},\\
+             K_t\subseteq K_v &\iff t\sqsubseteq v,\\
+             K_t\borel K_v &\iff t\preceq v .
+\end{align*}
+The last equivalence holds also for the existence of a Borel homomorphism finite-to-one on classes. The endpoint comparisons and the common agreement assertion of Theorem~\ref{th:analytic} hold for this family. Its joint graph is $F_\sigma$ if $\sqsubseteq$ is $F_\sigma$ in $X^2$ or admits a presentation by a closed $U\subseteq X\times Y$.
+\end{theorem}
+
+In particular, along a chain of strict inclusions one can arrange that reductions go exactly backwards. Even on the same pair the two comparisons can test independent conditions of the highest possible projective complexities, as we show in Corollary~\ref{cor:tests}. The price for allowing inclusions is that we relinquish the intersection requirement in Theorem~\ref{th:analytic}.
+
+Section~\ref{sec:lists} proves the decoding theorem for finite lists of possible image classes. Section~\ref{sec:classification} uses it to classify comparisons on cones and derive Corollary~\ref{cor:end}. In Section~\ref{sec:antichain} we confine all extra identifications to one small set. In Section~\ref{sec:analytic} we test proposed witnesses without leaving the Borel sets. Section~\ref{sec:both} shows how to impose the inclusion order as well.
+
+\section{Reducibilities and cones}\label{sec:cones}
+
+We work in ZFC. Reals used as data belong to $\X$. We use a recursive pairing of natural numbers, write $x\oplus y$ for the interleaving of two reals, and use a fixed recursive layout for finite or countable joins. Oracle parameters may also be numeric functions, represented by the characteristic functions of their graphs.
+
+Write $u\leq_{\TT(a)}x$ if a total procedure with parameter $a$ gives, at every input $n$, a finite list of queries to $x$ and a Boolean table for the answer $u(n)$. Write $u\leq_{\WT(a)}x$ if an oracle machine with parameter $a$ computes $u$ from $x$ with use bounded by a total $a$-computable function. A use bound $h(n)$ permits only queries at positions strictly less than $h(n)$. The latter procedure may be partial on other oracles. We always implement the bound by suspending a computation before any forbidden query. In both definitions the machine has unrestricted access to $a$. For a computable parameter we omit $(a)$. We write $\leq_{\T}$ for ordinary Turing reducibility.
+
+Let $\A$ be a countable Turing ideal, a nonempty set of reals closed downwards under Turing reducibility and closed under finite joins. Put
+\[
+ u\leq_{\TT(\A)}x\quad\Longleftrightarrow\quad
+                (\exists a\in\A)\ u\leq_{\TT(a)}x
+\]
+and use the same convention for $\WT(\A)$. A single parameter can equivalently be replaced by the ideal it generates. In what follows $P$ and $Q$ range over
+\[
+                 \T,\qquad \TT(\A),\qquad \WT(\A)
+\]
+with possibly different ideals on the two sides. Write $\eqv{P}$ for mutual $P$-reducibility and set
+\[
+ E_P=\eqv{P},\qquad I_P(x)=\{u:u\leq_P x\},\qquad
+ C_P(d)=\{x:d\leq_P x\}.
+\]
+Every $\leq_P$ contains ordinary truth-table reducibility and has joins given by $\oplus$. Transitivity follows by composing procedures and taking the join of their finitely many parameters. For bounded use, take the maximum of the inner use bounds over the finitely many queries allowed to the outer procedure. Each $I_P(x)$ is countable. The relations are Borel, since totality of a table procedure, totality of a proposed use bound, and correctness of the computation at all inputs are Borel tests. This reasoning is uniform for a sequence enumerating or generating an ideal.
+
+All $E_P$ are weakly universal. Indeed, by Feldman--Moore \cite{FM}, any countable Borel equivalence relation is the orbit relation of a Borel action of the free group on countably many generators, by letting that group act through a countable quotient. Choose a Borel injection $j$ of the space into $\X$. Send a point $x$ to the array $(j(gx))_g$ using the recursive presentation of the free group. The identity coordinate makes the map injective and translation acts by computable permutations of bits.
+
+\begin{lemma}\label{lem:cone}
+Every $E_P$-invariant Borel set contains a $P$-cone or its complement does. A Borel function into a standard Borel space, constant on each $E_P$-class, is constant on a $P$-cone.
+\end{lemma}
+\begin{proof}
+Play the binary game with the given set as payoff. By Borel determinacy \cite{Martin} a player has a winning strategy, coded by a real $c$. For $x\in C_P(c)$ play $x$ against this strategy. The play computes $x$ by projection and is truth-table reducible to $x\oplus c$. Indeed, only a finite strategy tree is needed to calculate any prescribed initial segment. Thus the play is $E_P$-equivalent to $x$. For the second statement apply the first to a countable separating family of Borel sets in the target. A countable intersection of cones contains the cone above the join of their bases.
+\end{proof}
+
+The same conclusions hold on any $P$-cone. Extend an invariant set or function to its complement and intersect the resulting cone with the original one. A set is $P$-cofinal if it meets every $P$-cone. In particular an invariant Borel set is cofinal exactly when it contains a cone. We will use this observation also for ordinary truth-table equivalence, even when the two reducibilities under comparison are different.
+
+\section{A finite list of possible images}\label{sec:lists}
+
+A Borel relation $R\subseteq(\X)^2$ is a \emph{correspondence} from $P$ to $Q$ if it is saturated in the two coordinates for $E_P$ and $E_Q$, respectively. Its sections may be empty. We call its forward sections \emph{finite on classes} if for every $x$ the set $R_x$ is a union of finitely many $E_Q$-classes. We do not assume a uniform bound.
+
+\begin{theorem}\label{th:list}
+Suppose $R$ is a correspondence from $P$ to $Q$ with forward sections finite on classes and countable backward sections. For every $b$, for fair-coin almost every $z$,
+\begin{equation}\label{eq:slice}
+                 (b\oplus z)\,R\,y\quad\Longrightarrow\quad
+                    b\oplus z\leq_Q y\qquad\text{for all }y.
+\end{equation}
+In particular there is a real $d$ such that
+\begin{equation}\label{eq:ideals}
+      x\in C_P(d),\quad x\,R\,y\quad\Longrightarrow\quad
+                    I_P(x)\subseteq I_Q(y).
+\end{equation}
+\end{theorem}
+
+For $P=Q=\T$ and at most one image degree per input, \eqref{eq:slice} follows from the range estimate of Steifer \cite[Lemma 3.1]{Steifer} by the Fubini argument of Kjos-Hanssen \cite{KH}, using the zero-one law for finite changes to upgrade positive probability. Indeed, select one representative on nonempty sections by Lusin--Novikov and use the identity where the section is empty. This extends the single-valued case to a countable-to-one Borel homomorphism on the full space. We give the full argument because two issues arise for correspondences. A Borel enumeration of the image classes at one real may be permuted at another representative of the same degree. Also the procedure must respect the target reducibility on every branch it follows, including an erroneous branch.
+
+\subsection{A contraction on the free group}
+
+Let $\Gamma$ be the free group on $32$ generators, $D$ the symmetric set of $64$ generators and inverses, and $1_\Gamma$ the identity. Index the bits of $z$ by $\mathbb Z\times\Gamma$ via a computable bijection. Let $\lambda$ denote fair-coin measure. Define
+\[
+                 (L_s z)(j,g)=z(j+1,s^{-1}g)\qquad (s\in D).
+\]
+These are computable permutations of bits, with computable inverses. They play the role of Steifer's column permutations. The use of a free group gives a short spectral proof of the same contraction estimate.
+
+\begin{lemma}\label{lem:majority}
+For every Borel set $B$ of measure $q\leq 1/8$,
+\[
+             \lambda\{z:\#\{s\in D:L_s z\in B\}\geq32\}\leq q/2 .
+\]
+\end{lemma}
+\begin{proof}
+Use the orthonormal basis of Walsh characters $\chi_F(z)=(-1)^{\sum_{i\in F}z(i)}$ for finite sets $F$ of positions. Completeness follows from the finite Fourier expansion of every cylinder function. Every nonempty finite $F$ has trivial stabilizer under left translations of the columns. Indeed a stabilizer element permutes $F$, so some positive power fixes a position and hence equals the identity. The group is torsion-free.
+
+On the orthogonal complement of the constants the column action therefore splits into copies of the regular representation. On each copy the sum over $D$ is adjacency on the $64$-regular tree. Orient the tree towards one end, so every vertex has one parent and $63$ children. The operator summing over the children has norm at most $\sqrt{63}$ by Cauchy--Schwarz, and adjacency is its sum with its adjoint. The common shift of rows is unitary. It follows that
+\[
+ \int \left|\frac1{64}\sum_{s\in D}\mathbf 1_B(L_s z)-q\right|^2\,d\lambda(z)
+                  \leq \frac{252}{4096}q(1-q).
+\]
+On the event in the statement the absolute difference is at least $3/8$. Since $(252/4096)(8/3)^2=7/16$, the estimate follows.
+\end{proof}
+
+\subsection{Predicting the programs}
+
+Fix $b$. We first recover the bits of $b$ from every image class of $b\oplus z$ for almost every $z$. At this stage $b$ is held fixed in all the measure estimates.
+
+By the Lusin--Novikov theorem \cite[Theorem 18.10]{Kechris}, enumerate the section $R_{b\oplus z}$ by partial Borel functions of $z$. Skip values in classes already represented. This gives a Borel list
+\[
+               F_i(z),\qquad 0\leq i<r(z),
+\]
+with one representative per class. The number $r(z)$ is finite, possibly zero. The function $(z,i)\mapsto F_i(z)$ is countable-to-one, by the hypothesis on backward sections. Applying Lusin--Novikov to its inverse gives a Borel labelling $\ell(z,i)\in\N$ which is injective on every fiber. Set
+\[
+       H(z,i)= z(0,1_\Gamma)^{\frown}1^{\ell(z,i)}
+                              {}^{\frown}0^{\frown} F_i(z).
+\]
+Here a bit is identified with a word of length one. This tagged function is Borel and injective with Borel inverse on its image. Each value is ordinary truth-table equivalent to $F_i(z)$, since the tag on any single value is finite.
+
+For $s\in D$ we have $b\oplus L_s z\ E_P\ b\oplus z$. There is a unique $i_s$ such that $F_{i_s}(L_s z)\ E_Q\ F_i(z)$. Thus a $Q$-program takes $H(z,i)$ to $H(L_s z,i_s)$. For each $(z,i)$, choose one such program for each $s$ by taking the first valid index in a fixed enumeration. For the two bounded reducibilities the index includes the position of a parameter in a fixed enumeration of the target ideal. It also specifies a bound program in the weak truth-table case. Validity requires total production of tables or totality of the bound, as appropriate, relative to the indicated parameter, and correctness of all bits on the specified oracle. These conditions are Borel. We have obtained a Borel function of $H(z,i)$ with values in a countable set of $64$-tuples.
+
+\begin{lemma}\label{lem:table}
+For every $\varepsilon>0$ there are an integer $l$ and a table $\tau$ on binary words of length $l$ with values in these tuples of programs such that, outside a Borel set $U$ of $z$ of measure less than $\varepsilon$, the prediction
+\[
+                  \tau\bigl(H(z,i)\restr l\bigr)
+\]
+is correct simultaneously for all $i<r(z)$. Every entry uses valid table procedures or valid use bounds when required by $Q$.
+\end{lemma}
+\begin{proof}
+Choose $M$ with $\lambda\{r>M\}<\varepsilon/2$. On the remaining lists, push forward the finite measure that counts the branches over each $z$ and integrates over $z$. Thus the measure of a set $A$ of tagged values is
+\[
+          \int_{\{r\leq M\}} \#\{i<r(z):H(z,i)\in A\}\,d\lambda(z).
+\]
+A countable-valued Borel function can be approximated in this measure by a function constant on cylinders of a common length. Indeed, retain finitely many values up to arbitrarily small error and approximate their inverse images by clopen sets, resolving overlaps in order. Fill any unused cells with a tuple of constant programs. Take the measure of the error less than $\varepsilon/2$. A mistake on a retained list contributes at least one to the integrand for the error set. Adjoining the discarded lists gives $U$.
+\end{proof}
+
+Only the finitely many entries of $\tau$ will be used. For $Q=\TT(\B)$ or $\WT(\B)$ take the join of all parameters occurring in these entries. It belongs to $\B$. With this one permitted parameter the decoder can simulate all the chosen programs. Both the table and the locations of these parameters in the join are finite strings of integers. They may depend on $b$, $R$ and $\varepsilon$. Neither $b$ nor a code for $R$ is supplied as an additional oracle.
+
+\subsection{Recovering a real from matched pairs}
+
+Extend $b$ by zero at negative integers. For $m\geq0$ let
+\[
+       z_m(j,g)=z(j,g)+b(m+j)\pmod 2 .
+\]
+For fixed $m$ this is a measure-preserving involution of the space of $z$. Moreover $b\oplus z_m$ is ordinary truth-table equivalent to $b\oplus z$ and
+\begin{equation}\label{eq:flip}
+                 L_s(z_m)=(L_s z)_{m+1}.
+\end{equation}
+Pair each branch over $z$ with the branch of the same $Q$-degree over $z_m$. The decoder gets two oracles $A=H(z,i)$ and $A'=H(z_m,i')$ for such a pair. Its task on query $j$ is to recover $b(m+j)$ without knowing either $m$ or the branch numbers.
+
+On query zero the decoder adds the first two tag bits, one from each oracle, modulo two. On query $j+1$ it consults $\tau$ separately on each oracle. For each $s$ it now has two programs that purport to compute the corresponding child oracles. It runs query $j$ recursively on these $64$ pairs. It dovetails the runs and returns a bit as soon as $33$ answers agree. In the truth-table case it evaluates all children and returns zero in case of a tie. Child oracles are simulated on demand. There is no search for the end of a tag.
+
+We check the resource bounds also on incorrect predictions.
+For truth tables, the two input prefixes determine the child programs, and their tables are total relative to the fixed joined parameter. A finite table for query $j+1$ is obtained by considering every pair of prefixes, substituting the child tables in the tables for query $j$, and taking the majority. For weak truth tables let $v(k)$ be the maximum use bound at input $k$ among all the programs in the finite table. If $w(j)$ bounds the use of each parent oracle on query $j$, take
+\[
+ w(0)=1,\qquad
+ w(j+1)=\max\bigl(\{l\}\cup\{v(k):k<w(j)\}\bigr).
+\]
+Every simulated child program is capped before it can issue a forbidden query. Even a partial oracle can therefore cause at most a stalled run, with all uses still bounded. The recurrence gives a total bound relative to the joined parameter. The use for the interleaved pair is bounded by $2w(j)$. Ordinary Turing computation needs only the dovetailing.
+
+Let $B_{m,n}$ consist of the $z$ for which some matched pair fails on some query $j<n$, counting divergence as failure. These sets are Borel, since halting on the simulated oracles is Borel and the branch lists are Borel. We have $B_{m,0}=\varnothing$ and
+\begin{equation}\label{eq:bad}
+ B_{m,n+1}\subseteq U\cup\{z:z_m\in U\}
+    \cup\{z:\#\{s:L_s z\in B_{m+1,n}\}\geq32\}.
+\end{equation}
+Indeed, off the first two sets all predictions at both parents are correct. For each $s$ the two child branches then have the same degree as their respective parents. They are matched to one another by \eqref{eq:flip}, regardless of how the lists were ordered. Off the third set at least $33$ of these pairs answer every one of their first $n$ queries correctly. Query zero at the parents is always correct.
+
+Choose $0<\varepsilon<1/32$. By induction on $n$ simultaneously for all $m$, Lemma~\ref{lem:majority} and \eqref{eq:bad} give
+\[
+          \lambda(B_{m,n})\leq4\varepsilon .
+\]
+In fact the induction step costs at most $2\varepsilon+(4\varepsilon)/2$. The sets increase with $n$, so off a set of measure at most $4\varepsilon$ every matched pair at $m=0$ recovers all of $b$. The two members of a pair and their join belong to the same $Q$-degree. It follows that, for almost every $z$,
+\begin{equation}\label{eq:base}
+               (b\oplus z)\,R\,y\quad\Longrightarrow\quad b\leq_Q y
+               \qquad\text{for all }y.
+\end{equation}
+Here we have let $\varepsilon$ tend to zero. The assertion that the reduction exists is independent of the finite prediction table used at any one error level.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:list}]
+The assertion in \eqref{eq:base} is Borel in $(b,z)$, since its failure is a projection with countable sections. Write $z=u\oplus v$. Apply \eqref{eq:base} with fixed part $b\oplus u$ and noise $v$, and then with fixed part $b\oplus v$ and noise $u$. Fubini's theorem and invariance of $R$ under recursive regrouping of bits give both $b\oplus u\leq_Q y$ and $b\oplus v\leq_Q y$ simultaneously for all the listed $y$, almost surely in $(u,v)$. This proves \eqref{eq:slice}.
+
+The Borel set of $x$ such that $x\leq_Q y$ for every $y\in R_x$ is invariant under ordinary truth-table equivalence. By \eqref{eq:slice} it meets every ordinary truth-table cone. By Lemma~\ref{lem:cone} it contains $C_{\TT}(d)$ for some $d$. If $x\in C_P(d)$ and $u\leq_P x$, then $x\oplus d\oplus u$ belongs to this last cone and is $E_P$-equivalent to $x$. Thus $u\leq_Q y$ for every $y\in R_x$, proving \eqref{eq:ideals}.
+\end{proof}
+
+\section{Classification on cones}\label{sec:classification}
+
+For numerical functions $h,g\in\Nn$, write $h\leq^*g$ if $h(n)\leq g(n)$ for all sufficiently large $n$. Define
+\[
+ \D(\T)=\Nn,\qquad
+ \D\bigl(\TT(\A)\bigr)=\D\bigl(\WT(\A)\bigr)
+      =\{h:(\exists a\in\A)(\exists g\leq_{\T}a)\ h\leq^*g\},
+\]
+where $g$ is a total numerical function. Each $\D(P)$ for $P\ne\T$ is proper, since a countable collection of numerical functions can be escaped by one diagonal function.
+
+\begin{theorem}\label{th:classification}
+The following conditions are equivalent.
+\begin{enumerate}
+\item $\D(P)=\D(Q)$.
+\item $I_P(x)=I_Q(x)$ throughout an ordinary truth-table cone.
+\item For some $P$-cone the restriction of $E_P$ to that cone is Borel reducible to $E_Q$.
+\item There is a correspondence between $P$ and $Q$ finite on classes in both directions and cofinal in at least one projection.
+\end{enumerate}
+In particular, the comparison in \emph{(3)} is symmetric. When \emph{(1)} holds, a reduction as in \emph{(3)} can be chosen to take values in any prescribed $Q$-cone.
+\end{theorem}
+
+\subsection{Changing the bound}
+
+For a countable ideal $\A$, fix an enumeration $(a_j)_{j\in\N}$ and put
+\[
+                  d_{\A}=\bigoplus_{j\in\N} a_j',
+\]
+where $a'$ denotes the Turing jump of $a$. Each $a_j$ and $a_j'$ is ordinary truth-table reducible to $d_{\A}$. We use a standard indexing of machines in which the question whether a given computation with parameter $a$ halts is decided by one query to $a'$.
+
+\begin{lemma}\label{lem:change}
+If $\D(P)\subseteq\D(Q)$, then $I_P(x)\subseteq I_Q(x)$ throughout an ordinary truth-table cone.
+\end{lemma}
+\begin{proof}
+For $Q=\T$ it suffices that $x$ compute every source parameter. The case $P=\T$ follows too, since the hypothesis then forces $Q=\T$. Suppose henceforth that the source and target use ideals $\A$ and $\B$. Take $x\in C_{\TT}(d_{\A}\oplus d_{\B})$.
+
+For any $a\in\A$, a weak truth-table computation relative to $a$ on $x$ may be replaced by a truth table relative to $a$. On input $n$ obtain its bound $l$ from $a$. For every binary word $\sigma$ of length $l$, ask $a'$ whether the computation restricted to this word halts with output one. These questions are ordinary truth-table questions to $x$. Select the answer belonging to $x\restr l$. This gives a total table and is correct because the original computation is defined on $x$.
+
+It remains to translate a truth-table procedure with parameter $a$ into one with a parameter from $\B$. Let $h(n)$ be the time needed to print the table on input $n$ using $a$. There are $b\in\B$ and a $b$-computable $g$ majorizing $h$ eventually. Enlarge $g$ at finitely many inputs to obtain a bound everywhere. Fix a truth-table index computing $a$ from $x$. Run the table printer for at most $g(n)$ steps, using that index to answer its parameter questions. The clock counts steps of the original printer. If no well-formed table appears, use the constant zero table. Evaluate the resulting table on the variable oracle. All branches form a finite decision tree computable from $b$, since the simulations for the parameter queries are total truth tables. Expanding this tree gives a single table. At the actual input oracle $x$ the time bound always suffices.
+\end{proof}
+
+\subsection{An escaping function}
+
+To defeat a weak truth-table procedure we need to decide what it does on a finite word even if the computation diverges. The input supplies the jump for this decision. An escaping function ensures that for each proposed reduction some word is long enough to contain every query.
+
+\begin{lemma}\label{lem:escape}
+Suppose $\D(P)\nsubseteq\D(Q)$. Then $Q$ uses a countable ideal $\B$. Whenever $x\in C_{\TT}(d_{\B})$ and $y\leq_P x$, there is a real $u\leq_P x$ with $u\not\leq_Q y$.
+\end{lemma}
+\begin{proof}
+If $P$ uses an ideal $\A$, choose a function $h\leq_{\T}a$ for some $a\in\A$ which has no eventual majorant computable from any $b\in\B$. This is possible by downward closure under $\leq^*$ in the definition of $\D(Q)$. For $P=\T$ we can compute such a function from $d_{\B}$. At step $k$ take one more than the maximum of zero and all values at $k$ of programs with index at most $k$ and parameter $b_j$ with $j\leq k$ that halt. Their halting and values can be found from the indicated jumps.
+
+Use a recursive bijection $n=\langle j,e,k\rangle$. Obtain the word $\sigma=y\restr h(k)$. Consider program $e$ on $n$ with parameter $b_j$ and this finite oracle, declaring any query outside the word to be a failure. Define
+\[
+ u(n)=
+ \begin{cases}
+  1-i &\text{if the computation halts with bit }i
+          \text{ without leaving the word},\\
+  0 &\text{otherwise}.
+ \end{cases}
+\]
+The two halting questions for $i=0,1$ are queries to $b_j'$ at positions computable from $(e,n,\sigma)$. They are therefore ordinary truth-table queries to $x$, uniformly for all these triples and all $j$.
+
+For $P=\TT(\A)$, first form the tables for the $h(k)$ bits of $y$, then include the queries for every word of that length. The parameters needed are $a$ and the one witnessing $y\leq_P x$. Their join lies in $\A$. For $P=\WT(\A)$ take the maximum of the bounds for those bits of $y$ and of the uses of all the jump queries for all words of that length, including zero in the maximum. This is a bound computable from the same join. For $P=\T$ all steps are computable from $x$. In every case $u\leq_P x$.
+
+If $u\leq_Q y$, some program $e$ with parameter $b_j$ computes $u$ from $y$ with a total $b_j$-computable use bound $g$. This includes the case of truth tables. Since $k\mapsto g(\langle j,e,k\rangle)$ is also $b_j$-computable, we can choose $k$ with
+\[
+                        h(k)>g(\langle j,e,k\rangle).
+\]
+Then the computation in the definition of $u$ sees every bit it needs at this input and returns $u(n)$. The definition reverses that bit, a contradiction.
+\end{proof}
+
+\subsection{Forcing equality}
+
+\begin{proof}[Proof of Theorem~\ref{th:classification}]
+Lemma~\ref{lem:change} in both directions proves that \emph{(1)} implies \emph{(2)}. Let $d$ be a base for the ordinary truth-table cone in \emph{(2)}, enlarged by joining it with the base of any requested target cone. On $C_P(d)$ send $x$ to $x\oplus d$. This preserves the $P$-degree of each input, lands in $C_{\TT}(d)$ and is a reduction to $E_Q$, since the two equivalence relations agree on that set. This argument uses equality of the restricted relations. The ordinary truth-table cone itself need not be saturated for $E_P$ or $E_Q$.
+
+To deduce \emph{(4)} from \emph{(3)}, take the graph of a reduction on the cone and saturate its values under $E_Q$. The resulting Borel relation is a correspondence with a single class in each nonempty section in either direction.
+
+Assume \emph{(4)}. The two projections are invariant Borel sets by Lusin--Novikov. Apply Theorem~\ref{th:list} in both directions and choose $d,e$ so that on any edge $x\,R\,y$,
+\begin{align*}
+        d\leq_P x&\quad\Longrightarrow\quad I_P(x)\subseteq I_Q(y),\\
+        e\leq_Q y&\quad\Longrightarrow\quad I_Q(y)\subseteq I_P(x).
+\end{align*}
+If the first projection is cofinal, choose $x$ in it above $d\oplus r$ in the $P$-ordering, for arbitrary $r$. Every corresponding $y$ then satisfies $r\leq_Q y$, so the second projection is cofinal too. The reverse argument applies if we start with the second projection.
+
+Thus the first projection contains a $P$-cone, say with base $c$. For any real $r$, take $x$ ordinary truth-table above $c\oplus d\oplus e\oplus r$. There is an edge out of $x$. The first inclusion gives $e\leq_Q y$, hence
+\[
+                             I_P(x)=I_Q(y).
+\]
+In particular $y\leq_P x$. If $\D(P)\nsubseteq\D(Q)$, use $r=d_{\B}$ from Lemma~\ref{lem:escape} to contradict this equality. Starting with the second projection gives the reverse inclusion of the two sets of functions.
+\end{proof}
+
+\subsection{Ranges, inverse images and probability measures}
+
+Let $f$ be a countable-to-one Borel homomorphism from the restriction of $E_P$ to a $P$-cone $C$ into $E_Q$. Its graph, saturated on the right, is the correspondence
+\[
+                  R_f=\{(x,y):x\in C,\ f(x)\ E_Q\ y\}.
+\]
+Its backward sections are countable, since each target class is countable. Theorem~\ref{th:list} implies that its second projection is $Q$-cofinal. Indeed, to hit the cone of $r$ take $x$ in $C$ above both $r$ and the base from \eqref{eq:ideals}. Consequently the saturation of the range contains a $Q$-cone.
+
+\begin{corollary}\label{cor:self}
+For each $P$, the disjoint union of two copies of $E_P$ does not Borel reduce to $E_P$. Every correspondence from $P$ to itself finite on classes in both directions and with cofinal first projection agrees on some $P$-cone of inputs with the identity on classes.
+\end{corollary}
+\begin{proof}
+The saturated images of the two copies under a reduction would contain intersecting cones, contrary to reflection of equivalence. For the second assertion take the cone in the first projection above both bases in the proof of Theorem~\ref{th:classification}. Each edge out of it satisfies $I_P(x)=I_P(y)$, so $x\ E_P\ y$.
+\end{proof}
+This proves the claim about two copies in Corollary~\ref{cor:end}. The other claim follows from Theorem~\ref{th:classification} since $\D(\T)$ is all of $\Nn$.
+
+\begin{corollary}\label{cor:infinite}
+Suppose $\D(P)\ne\D(Q)$. For every $f$ as above there is a $Q$-cone on which every target class receives infinitely many distinct source classes. There is no Borel choice of a finite nonempty set of inverse classes on a $Q$-cofinal invariant Borel set, even if the choice is permitted to vary in size.
+\end{corollary}
+\begin{proof}
+A choice means a Borel subcorrespondence of $R_f$ finite on classes in the backward direction and nonempty above the specified set. Such a correspondence contradicts Theorem~\ref{th:classification}. The set of $y$ with a nonempty finite number of inverse classes is invariant Borel by Lusin--Novikov. If cofinal, its full inverse sections would make just such a choice. Hence some cone avoids it. Intersect with the cone in the saturation of the range.
+\end{proof}
+
+One might try to return a probability measure instead of a finite list. The same obstruction applies even when only the mass of each source class is required to be invariant.
+
+\begin{corollary}\label{cor:kernel}
+Under the hypotheses of Corollary~\ref{cor:infinite}, there is no Borel probability kernel $y\mapsto\kappa_y$ on a $Q$-cone supported on $\{x\in C:f(x)\ E_Q\ y\}$ and such that $\kappa_y([x]_{E_P})$ is constant in $y$ on each target class for every $x$.
+\end{corollary}
+\begin{proof}
+The function $(x,y)\mapsto\int\mathbf 1_{E_P}(x,u)\,d\kappa_y(u)$ is Borel by the monotone class theorem. Each inverse section is countable. The largest class mass is therefore positive, attained, and attained only finitely often among distinct classes. It is a Borel function of $y$ by enumeration of the section. All maximizing classes together give the forbidden choice.
+\end{proof}
+
+\section{Inclusion inside an antichain}\label{sec:antichain}
+
+The parameters used in Section~\ref{sec:classification} are free oracles. In particular $E_{\TT(\A)}$ identifies every member of $\A$ with the computable zero real. To stay inside Turing equivalence, we allow these parameters only on a set where the input already computes them. The set may be null for any countably many measures fixed in advance.
+
+\begin{lemma}\label{lem:independent}
+There is a sequence $(h_i)_{i\in\N}$ of numerical functions such that no $h_i$ is eventually dominated by a function computable from finitely many of the other $h_j$.
+\end{lemma}
+\begin{proof}
+In $(\Nn)^{\N}$, fix $i$ and a finite $J\subseteq\N\setminus\{i\}$. The set where some function computable from $(h_j)_{j\in J}$ eventually dominates $h_i$ is Borel by quantifying over program indices. Fix all coordinates other than $i$. The section is contained in a countable union of sets of the form
+\[
+                     \{h:(\forall k\geq m)\ h(k)\leq g(k)\}
+\]
+with $g$ and $m$ fixed. Each such set is closed nowhere dense. By Kuratowski--Ulam \cite{Kechris} the bad set is meager. The Baire category theorem allows us to avoid it for all countably many choices of $i,J$.
+\end{proof}
+
+Let $\A_S$ be the ideal generated by the graph codes of the $h_i$ for $i\in S$. Include the computable reals even for $S=\varnothing$, and put $P_S=\TT(\A_S)$. Then
+\begin{equation}\label{eq:inclusion}
+       \D(P_S)\subseteq\D(P_U)\quad\Longleftrightarrow\quad S\subseteq U.
+\end{equation}
+For if $i\in S\setminus U$, then $h_i$ itself witnesses failure of the left inclusion. The relation $x\leq_{P_S} y$ is jointly Borel in $(S,x,y)$. One simply quantifies over finite $J\subseteq S$ and uses the join of the graph codes for $i\in J$.
+
+Let $(\mu_n)$ list the given measures together with fair-coin measure. Choose $r$ so that $\mu_n(C_{\T}(r))=0$ for all $n$. Such $r$ exist by Fubini, since for each $x$ the set of $r$ Turing reducible to $x$ is countable and hence fair-coin null. Let $d$ code $r$ and all the graph codes by an ordinary recursive join, and put
+\[
+                              C=C_{\TT}(d).
+\]
+This set is invariant under ordinary truth-table equivalence. It lies in $C_{\T}(r)$ and is therefore null for every prescribed measure. The choice of $r$ makes it noncomputable. Each fixed ordinary truth-table procedure computes $r$ on a closed set with empty interior, since agreement throughout a cylinder would compute $r$ from a computable member of that cylinder. Thus $C_{\TT}(r)$ is meager, and so is $C$. Define $F_S$ on $\X$ by
+\begin{equation}\label{eq:FS}
+ x\,F_S\,y\quad\Longleftrightarrow\quad
+ \begin{cases}
+     x\ E_{P_S}\ y &\text{if }x,y\in C,\\
+     x\ E_{\TT}\ y &\text{if }x,y\notin C,\\
+     \text{false} &\text{otherwise}.
+ \end{cases}
+\end{equation}
+The joint graph is $F_\sigma$. Indeed, it is the union of ordinary truth-table equivalence with the pieces
+\[
+   \{S:J\subseteq S\}\times
+     \bigl((C\times C)\cap E_{\TT(a_J)}\bigr)
+                         \qquad (J\subseteq\N\ \text{finite}),
+\]
+where $a_J$ joins the graph codes for $i\in J$. The first factor is clopen. For a fixed parameter, the total table procedures form a countable collection of continuous functions. Hence truth-table reducibility is a countable union of closed graphs, and mutual reducibility is $F_\sigma$ too. The same argument with a fixed output shows that $C$ is $F_\sigma$.
+
+Each relation has countable classes. All contain ordinary truth-table equivalence, hence are weakly universal. All are contained in Turing equivalence, since every point of $C$ computes all the permitted parameters. They agree with ordinary truth-table equivalence on the common dense $G_\delta$ set $\X\setminus C$, which is conull for all $\mu_n$.
+
+\begin{lemma}\label{lem:gate}
+Let $P$ be any of the reducibilities of Section~\ref{sec:cones}. If a Borel homomorphism from $E_P$ restricted to a $P$-cone to $F_U$ induces a finite-to-one map on classes, then $\D(P)=\D(P_U)$. In particular, $P=\T$ is impossible, and $P=P_S$ forces $S=U$.
+\end{lemma}
+\begin{proof}
+On a smaller $P$-cone the image lies entirely inside or entirely outside $C$, by Lemma~\ref{lem:cone} applied to the preimage of $C$. If outside, the map there is a countable-to-one homomorphism to ordinary truth-table equivalence. Its range must meet $C$, by the range result preceding Corollary~\ref{cor:self} and invariance of $C$ under $E_{\TT}$. This is impossible. Inside $C$, the map is a homomorphism to $E_{P_U}$ still finite-to-one on classes. Its saturated graph satisfies condition \emph{(4)} of Theorem~\ref{th:classification}, giving $\D(P)=\D(P_U)$. The last assertions follow from properness of $\D(P_U)$ and \eqref{eq:inclusion}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+If $S\subseteq U$, inclusion $F_S\subseteq F_U$ follows from the definition. Otherwise choose $x$ ordinary truth-table above $d\oplus d_{\A_U}$. By \eqref{eq:inclusion} and Lemma~\ref{lem:escape} with $y=x$, take $u\leq_{P_S}x$ with $u\not\leq_{P_U}x$. Both $x$ and $x\oplus u$ lie in $C$. They are $F_S$-equivalent and $F_U$-inequivalent.
+
+Finally, on $C_{P_S}(d)$ the map
+\[
+                              x\longmapsto x\oplus d
+\]
+is a reduction of $E_{P_S}$ to $F_S$. It preserves the source degree and lands in $C$. Precomposing any proposed homomorphism from $F_S$ to $F_U$ finite-to-one on classes with this reduction yields $S=U$ by Lemma~\ref{lem:gate}. The same lemma excludes a reduction of $E_{\T}$ to $F_S$. A reduction in the opposite direction would reduce $E_{P_S}$ on a cone to $E_{\T}$, contradicting Theorem~\ref{th:classification}.
+\end{proof}
+
+\section{Projective quasi-orders inside the interval}\label{sec:analytic}
+
+The obstruction in Lemma~\ref{lem:gate} survives a disjoint sum. For Borel $A\subseteq\X$ define a relation on $A\times\X$ by
+\[
+          (S,x)\sim_A(U,y)\quad\Longleftrightarrow\quad
+                      S=U\ \text{ and }\ x\,F_S\,y .
+\]
+Then $\mathord{\sim_A}\borel\mathord{\sim_B}$ exactly when $A\subseteq B$. Inclusion gives a reduction. Conversely fix $S\in A$ and compose a proposed reduction with the map $x\mapsto(S,x\oplus d)$ on $C_{P_S}(d)$. Its first output coordinate is invariant, hence constant on a smaller cone. Lemma~\ref{lem:gate} forces its value to be $S$, so $S\in B$.
+
+Taking a disjoint sum over all predecessors of a given vertex works formally for inclusion. The set of predecessors, however, may be far from Borel. We will keep paths with arbitrary proposed edge witnesses, and use the range theorem to detect incorrect witnesses. First we prepare two ways to code the data. One protects the summands from identifications by truth-table equivalence. The other gives a joint $F_\sigma$ graph within Turing equivalence.
+
+\subsection{A perfect set of codes}
+
+\begin{lemma}\label{lem:perfect}
+If $0'\leq_{\T}c$, there is a continuous injection $J:\X\to\X$ with
+\[
+                J(x)\ E_{\T}\ x\oplus c
+\]
+for every $x$, such that distinct values of $J$ are incomparable under ordinary truth-table reducibility.
+\end{lemma}
+\begin{proof}
+At the start of stage $n$ we have one finite word $\sigma_s$ for each binary string $s$ of length $n$. Start with $\sigma_\varnothing$ empty. During the stage extend these words in a fixed computable order, once for every triple
+\[
+                   (s,t,e),\qquad s\ne t,\quad |s|=|t|=n,\quad e<n .
+\]
+At each such step every current word receives exactly one block of the form $0^k1$. Put $j=|\sigma_s|$ for the current length on branch $s$. Use $c$ to decide whether printer $e$ on input $j$ halts with a well-formed truth table. If it fails this test, append the block $1$ everywhere.
+
+Otherwise evaluate the table on the current $\sigma_t$ followed by infinitely many zeros. Append $0^k1$ on branch $t$ with $k$ so large that every queried bit precedes the final $1$. On branch $s$ append $1$ or $01$ so that bit $j$ is the opposite of the table's answer. Append $1$ on all other branches. This disagreement persists under every further extension.
+
+End stage $n$ by appending the bit $c(n)$ on every branch and then splitting each word into its two extensions by a single bit. Follow the splitting bits of $x$ to obtain $J(x)$. This is continuous and computable from $x\oplus c$. Conversely the number of blocks at each stage is fixed by $n$. Reading through their terminating ones recovers the next two bits, namely $c(n)$ and $x(n)$. This decoding uses an unbounded search. Finally, after two paths split, every total printer is defeated in both directions at some later stage.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+Fix $J$ as in Lemma~\ref{lem:perfect} and write $D$ for the ordinary truth-table saturation of its range. Suppose $(H_t)_{t\in X}$ is a family of equivalence relations on $\X$ with joint $F_\sigma$ graph, where $X$ is Polish, and each $H_t\subseteq E_{\T}$. There is a Borel map $\pi:D\to\X$ with $\pi J=\mathrm{id}$ such that
+\[
+ u\,G_t\,v\quad\Longleftrightarrow\quad
+ u\ E_{\TT}\ v\quad\text{or}\quad
+       \bigl(u,v\in D\ \text{ and }\ \pi(u)\,H_t\,\pi(v)\bigr)
+\]
+defines a family with joint $F_\sigma$ graph and $E_{\TT}\subseteq G_t\subseteq E_{\T}$. Moreover $D$ is $F_\sigma$ and contained in $C_{\T}(c)$.
+\end{lemma}
+\begin{proof}
+For $u\in D$ there is a unique $x$ with $u\ E_{\TT}\ J(x)$. Set $\pi(u)=x$. This equation gives an $F_\sigma$ graph for $\pi$, and projection over the compact space $\X$ preserves $F_\sigma$ sets. Thus $D$ is $F_\sigma$, and $\pi$ is Borel by Lusin--Novikov. Its fibers are precisely the ordinary truth-table classes in $D$. On $D$ the relation $G_t$ is the pullback of $H_t$, and outside it $G_t$ is ordinary truth-table equivalence. The joint graph is $F_\sigma$ by projecting over the two compact coordinates for $\pi(u),\pi(v)$ in the displayed formula. Finally, every $u\in D$ is Turing equivalent to $\pi(u)\oplus c$, giving both remaining inclusions.
+\end{proof}
+
+\subsection{A common coding for a family}
+
+We need to transfer a family to Cantor space while keeping each relation inside Turing equivalence. We adapt the countable boundary construction of Frisch, Kechris, Shinko and Vidny\'anszky \cite[Theorem 6.1]{FKSV}. Recording an entire orbit by one array makes the transfer respect Turing equivalence. An optional extra coordinate distinguishes parameters on the boundary.
+
+\begin{lemma}\label{lem:common}
+Let $\Omega$ be a Polish space, let $L$ be a countable Borel equivalence relation on $\Omega$, and let $H_t\subseteq L$ be equivalence relations with Borel joint graph, parametrized by a Polish space $X$. There is a Borel injection $j:\Omega\to\X$ with range in the half beginning with $1$ and a family $\widehat H_t\subseteq E_{\T}$ on $\X$ with these properties.
+\begin{enumerate}
+\item The range of $j$ is invariant for every $\widehat H_t$, and $j$ carries $H_t$ isomorphically onto $\widehat H_t$ there.
+\item The relations on the complement are independent of $t$ and have Borel class labels. All reals beginning with $0$ have singleton classes.
+\item The joint graph is Borel, and is $F_\sigma$ if the joint graph of $H_t$ is $F_\sigma$.
+\end{enumerate}
+Alternatively, suppose $b:\Omega\to X$ is Borel and $L$-invariant, and $r\,H_t\,s$ with $r\ne s$ implies $b(r)=t$. We may replace independence of $t$ in \emph{(2)} by the requirement that distinct $\widehat H_t$ intersect exactly in equality.
+\end{lemma}
+\begin{proof}
+By Feldman--Moore \cite{FM}, write $L$ as the orbit relation of a Borel action of the free group on countably many generators, denoted by $\Gamma$. Use its computable presentation by reduced words. In the alternative construction choose a continuous injection $\iota:X\to[0,1]^{\N}$ and a Borel map $\eta:X\to\X$ with $\rho\eta=\iota$ for a continuous map $\rho:\X\to[0,1]^{\N}$. For $\iota$ take distances to a countable dense set in a bounded compatible metric of diameter at most one. Choose binary expansions of the coordinates for $\eta$ and let $\rho$ sum the binary series. Set $z(r)=\eta(b(r))$. In the first construction put $z(r)=0^\infty$. In both cases $z$ is constant on $L$-classes.
+
+Refine the topology on $\Omega$ to a zero-dimensional Polish topology with the same Borel sets in which $z$ is continuous and every group element acts by a homeomorphism. Indeed, the Polish refinement theorem \cite[Section 13]{Kechris} lets us first make $z$ continuous and then make the preimages of a countable base under all group elements clopen at each successive refinement. The topology generated by these increasing topologies is Polish. Its diagonal copy in their product is the closed set of compatible sequences for the continuous identity maps from each finer space to the preceding one. The refinement preserves every original $F_\sigma$ set.
+
+Choose a homeomorphism $e$ from this refined space onto a closed subspace of $\Nn$. Associate to $r\in\Omega$ the array
+\[
+                  A(r)(g,i)=e(g\cdot r)(i),\qquad (g,i)\in\Gamma\times\N .
+\]
+Regard the array as one sequence of integers by a computable enumeration. Its identity row recovers $r$ continuously. The image of $A$ is closed, since convergence of the identity row yields a point of $\Omega$ and continuity then determines all rows of the limit. For $h\in\Gamma$ the array of $h\cdot r$ is obtained by the computable permutation $g\mapsto gh$ of the rows.
+
+Identify the half of $\X$ beginning with $1$ with pairs $(z,m)$ of reals by recursive interleaving after the first bit. Set
+\[
+ j(r)=(z(r),m(A(r))),\qquad m(k)=0^{k(0)}1\,0^{k(1)}1\,0^{k(2)}1\cdots .
+\]
+One can recover the array by searching for successive ones. Consequently $j(r)\ E_{\T}\ j(h\cdot r)$, even though $e$ need have no effectiveness property. The range of $j$ is closed relative to the pairs whose second coordinate has infinitely many ones, and $j$ is a homeomorphism onto its range.
+
+On the range transfer $H_t$ by $j$. In the complement identify all pairs $(z,m)$ with common $z$ and finitely many ones in $m$, subject in the alternative construction to the closed condition $\rho(z)=\iota(t)$. Give all remaining points singleton classes. The added classes are countable, each lies inside a Turing degree, and class labels are Borel by resetting $m$ to $0^\infty$ exactly where the rule applies. The rule gives an $F_\sigma$ graph when combined with the diagonal. In the alternative construction each nondiagonal pair in the range determines $t$ by $b$, and each nondiagonal pair off it determines $t$ by $z$.
+
+Suppose that the original joint graph is $F_\sigma$. Remove the diagonal, then intersect each closed piece of the resulting $F_\sigma$ set with the graph of $r\mapsto g\cdot r$ in the last two coordinates, for each $g\in\Gamma$. Transfer each resulting piece by $(t,r,s)\mapsto(t,j(r),j(s))$ and take its ambient closure. If one of the limiting second coordinates has infinitely many ones, its code belongs to the range of $j$. Its inverse images converge, and then so do those of the other codes by continuity of $g$ or $g^{-1}$. Thus the limit was already in the piece. All other limits have common $z$ and two markers with finitely many ones. In the alternative case $\rho(z)=\iota(t)$ passes to the limit. The rule in the complement therefore covers all added pairs. This gives the joint $F_\sigma$ assertion. In the Borel case transfer by $j$ is Borel directly.
+\end{proof}
+
+\subsection{Testing a path by the data it carries}\label{sec:paths}
+
+Fix a nonempty Polish space $X$ and a $\symbfup{\Sigma}^1_2$ quasi-order $\preceq$ on $X$. Choose a Borel set $R\subseteq X^2\times(\X)^2$ so that
+\begin{equation}\label{eq:certificate}
+ a\preceq b\quad\Longleftrightarrow\quad
+ (\exists w\in\X)(\forall u\in\X)\ (a,b,w,u)\in R .
+\end{equation}
+Call $w$ valid for the edge $(a,b)$ if it passes every test $u$. A path is any finite string
+\[
+                 p=(a_0,w_1,a_1,\ldots,w_k,a_k)
+\]
+of vertices and putative witnesses, including a path of length zero at each vertex. Write $a(p)=a_0$ and $b(p)=a_k$. Let $\mathcal P$ be this whole space of paths and $\mathcal P_t=\{p:b(p)=t\}$. A path is valid if all of its witnesses are valid.
+
+Keeping only valid paths could make the parameter space non-Borel. Keep all paths and restrict their data instead. For each $p$ allow precisely the reals
+\[
+ V_p=\{x:(\forall i=1,\ldots,k)(\forall u\leq_{\T}x)\
+                         (a_{i-1},a_i,w_i,u)\in R\}.
+\]
+The joint set of pairs $(p,x)$ with $x\in V_p$ is Borel. Indeed, Lusin--Novikov enumerates the reals Turing reducible to $x$ by countably many Borel maps. Each $V_p$ is invariant under Turing equivalence. We use three properties of this test.
+\begin{enumerate}
+\item If $p$ is valid, then $V_p=\X$. In particular this holds for each path of length zero.
+\item If a witness fails at $u$, then $V_p$ misses the entire cone $C_{\T}(u)$. Hence no countable-to-one Borel homomorphism from $E_P$ on a $P$-cone to $E_{\T}$ has range in $V_p$, by the range result preceding Corollary~\ref{cor:self}.
+\item Adjoining a valid edge at the end of $p$ leaves $V_p$ unchanged, even for invalid $p$.
+\end{enumerate}
+The second property tests a universal quantifier using only the countably many reals accessible from each datum. The third makes it possible to build reductions on all summands without deciding which paths are valid.
+
+Fix a Borel injection $a\mapsto S_a$ from $X$ into the subsets of $\N$ containing $0$ and omitting $1$. Let
+\[
+             \Omega_0=\{(p,x):p\in\mathcal P,\ x\in V_p\}.
+\]
+Use a compatible Polish topology on $\Omega_0$ making $p,x,b(p)$ and $S_{a(p)}$ continuous, as permitted by the refinement theorem. Let $L_0$ be Turing equivalence on the data with $p$ held fixed.
+
+\begin{proof}[Proof of Theorem~\ref{th:analytic}]
+Define $H_t$ on $\Omega_0$ by
+\[
+ (p,x)\ H_t\ (q,y)
+ \quad\Longleftrightarrow\quad
+ p=q\ \text{ and }\ \bigl(x=y\ \text{ or }\ (b(p)=t\ \text{ and }\ x\,F_{S_{a(p)}}\,y)\bigr).
+\]
+This gives subrelations of $L_0$ with joint $F_\sigma$ graph by Theorem~\ref{th:main}. Apply the alternative construction of Lemma~\ref{lem:common} with endpoint $b(p)$, then apply Lemma~\ref{lem:lift} to $\widehat H_t$, obtaining $G_t$. Distinct $G_t$ intersect exactly in $E_{\TT}$ since the corresponding $\widehat H_t$ intersect in equality and the fibers of $\pi$ are truth-table classes.
+
+For the prescribed measures choose $r$ as in Section~\ref{sec:antichain} and put $c=r\oplus0'$. The common set $D$ is null for all the measures. It is also meager. Indeed, a fixed oracle program computes the noncomputable real $c$ on a nowhere dense set. If it did so on a set dense in a cylinder, then on each input we could search for a finite extension of the cylinder on which the program halts with a bit. Density ensures that the search terminates and that the bit is correct. Thus $C_{\T}(c)$ is meager. This proves the common agreement assertion on $\X\setminus D$. Every $G_t$ is weakly universal since it contains $E_{\TT}$.
+
+Suppose $t\preceq v$ and choose one valid witness $w$. On the summands with $b(p)=t$, the map
+\[
+                   j(p,x)\longmapsto j(p^\frown(w,v),x)
+\]
+preserves the starting vertex and the allowed data, and deleting the last edge recovers $p$. This gives a reduction on that part. The remaining classes of $\widehat H_t$ have Borel class labels in $\X$, using the singleton labels on unused summands and the labels from Lemma~\ref{lem:common} off the range of $j$. Prefix these labels by $0$ to put them in disjoint singleton classes. Together the maps give a Borel reduction $h$ of $\widehat H_t$ to $\widehat H_v$. On $D$ use $Jh\pi$ and off $D$ use the identity to reduce $G_t$ to $G_v$.
+
+Conversely, precompose a Borel homomorphism $G_t\to G_v$ finite-to-one on classes with the reduction
+\begin{equation}\label{eq:zero}
+      x\longmapsto J(j(p_0,x\oplus d)),\qquad x\in C_{P_{S_t}}(d),
+\end{equation}
+where $p_0$ is the length zero path at $t$. On a smaller cone the composite takes values in $D$. Indeed, the preimage of $D$ is invariant, and a cone mapped outside would contradict Theorem~\ref{th:classification} since $S_t\ne\varnothing$. Apply $\pi$ to obtain a homomorphism to $\widehat H_v$ still finite-to-one on classes.
+
+Give each code $j(p,x)$ with $b(p)=v$ the label $p$, and all other codes their class labels, keeping the two kinds disjoint. This invariant Borel label is constant on a smaller cone by Lemma~\ref{lem:cone}. That cone contains uncountably many classes, since it contains all joins with its base and each class is countable. Thus the constant label is a path $p$ ending at $v$. Reading the data gives a homomorphism to $F_{S_{a(p)}}$ finite-to-one on classes. Lemma~\ref{lem:gate} gives $a(p)=t$. The data map is countable-to-one on points and is a homomorphism into $E_{\T}$ with range contained in $V_p$. The second property of the path test forces $p$ to be valid. Transitivity now gives $t\preceq v$.
+
+A reduction of $E_{\TT}$ to $G_t$ fixes each $u$ outside $D$ and sends $u\in D$ to $J(0^\frown\pi(u))$. Precomposition with \eqref{eq:zero} rules out reductions of $G_t$ to $E_{\TT}$ or $E_{\T}$ by Theorem~\ref{th:classification} since $S_t\ne\varnothing$ and $\D(P_{S_t})$ is proper. Finally, a reduction of $E_{\T}$ to $G_t$ would on a Turing cone land either outside $D$ or inside a single path summand after applying $\pi$, by the same invariant-label argument. This would reduce Turing equivalence on a cone to $E_{\TT}$ or to some $F_S$. Lemma~\ref{lem:gate} excludes both alternatives.
+\end{proof}
+
+\section{Prescribing both orders}\label{sec:both}
+
+A summand indexed by a path ending at $b$ serves two purposes. At $b$ it records a predecessor for the reducibility test. At all vertices above $b$ it must retain every pair already identified, to respect inclusion. Keeping that summand unchanged would record the same predecessor at every such vertex. We will enlarge the summand there so that it loses this ability. The reason is Lemma~\ref{lem:gate}. A map into a proper extension $F_{\N}$ of $F_S$ may collapse infinitely many classes even when it is the identity on points.
+
+\subsection{Testing inclusion on each Turing degree}
+
+Take the paths, sets $V_p$, space $\Omega_0$ and injection $a\mapsto S_a$ of Section~\ref{sec:paths} for the prescribed $\symbfup{\Sigma}^1_2$ quasi-order $\preceq$. As before we may take $X$ nonempty. For each index $p$ consider three relations on the ambient data space $\X$, ordered by inclusion as follows.
+\[
+               \Delta\ \subsetneq\ F_{S_{a(p)}}\ \subsetneq\ F_{\N},
+\]
+where $\Delta$ is equality. For $t\in X$ let $B_{p,t}$ be the relation on $V_p$ obtained by restricting one of these choices on each Turing class. At $t=b(p)$ it will always be the middle relation. For $t\ne b(p)$ we must block maps into the middle relation while keeping $B_{p,t}$ monotone in $t$ under $\sqsubseteq$.
+
+If $\sqsubseteq$ is $F_\sigma$, use the following rule with $b=b(p)$.
+\begin{equation}\label{eq:simple}
+ B_{p,t}=
+ \begin{cases}
+ F_{S_{a(p)}} & t=b,\\
+ F_{\N} & b\sqsubseteq t,\ t\ne b,\\
+ \Delta & b\not\sqsubseteq t .
+ \end{cases}
+\end{equation}
+Transitivity and antisymmetry give monotonicity. If $t\not\sqsubseteq v$, the path of length zero at $t$ witnesses $B_{p,t}\not\subseteq B_{p,v}$.
+
+For a general presentation $U\subseteq X\times Y$, the tests $U_b\subseteq U_t$ might fail to be Borel. We replace them by countably many tests chosen by the data real itself. Take $Y$ nonempty, adding an unused point if necessary. Fix a Borel surjection $\varphi:\X\to Y$ and put
+\[
+                W(x)=\{\varphi(u):u\leq_{\T}x\}.
+\]
+This is a countable set depending only on the Turing degree of $x$. For any given $y\in Y$ it contains $y$ on a Turing cone. Indeed, take any preimage of $y$ as the base of the cone. Lusin--Novikov gives a sequence of total Borel maps $y_i$ enumerating $W(x)$, by enumerating the reals Turing reducible to $x$ and applying $\varphi$.
+
+At $p,t,x$ call a point of $W(x)\cap(U_b\setminus U_t)$ a loss and a point of $W(x)\cap(U_t\setminus U_b)$ a gain. On the Turing class of $x$ use the restriction of the following relation.
+\begin{equation}\label{eq:flags}
+ B_{p,t}=
+ \begin{cases}
+ \Delta        & \text{if there is a loss},\\
+ F_{\N}        & \text{if there is a gain and no loss},\\
+ F_{S_{a(p)}}  & \text{otherwise}.
+ \end{cases}
+\end{equation}
+The tests are Borel and constant throughout the class, so the rule defines a Borel family of equivalence relations. As $U_t$ increases, a loss can disappear and a gain can appear. This gives monotonicity. At $t=b$ there is neither a gain nor a loss. If $t\not\sqsubseteq v$, take the path $p$ of length zero at $t$ and $y\in U_t\setminus U_v$. Choose $x$ with $y\in W(x)$ and change its first bit to obtain $x'$. Then $x\,B_{p,t}\,x'$ by truth-table equivalence. At $v$ the loss of $y$ takes priority over every gain and separates $x$ from $x'$.
+
+The important feature of \eqref{eq:flags} concerns the third case when $t\ne b$. Fix any $y\in U_t\mathbin{\triangle}U_b$, using the distinctness of sections. A real $x$ in that case must have $y\notin W(x)$. Thus the part still carrying the middle relation misses an entire Turing cone. This fact will exclude it as the range of a homomorphism. No Borel choice of $y$ as a function of $p,t$ is needed.
+
+\subsection{Moving the summands}
+
+Use the disjoint union
+\[
+ \Omega=\Omega_0\ \sqcup\
+ \{(n,p,w,x):n\in\N,\ (p,x)\in\Omega_0,\ w\in X,\ w\ne b(p)\}.
+\]
+The first part has one summand per index $p$. In the second part we place countably many copies of every summand in a state away from its own endpoint. Define $H_t$ by
+\begin{align*}
+                    (p,x)\ H_t\ (p,y)&\iff x\,B_{p,t}\,y,\\
+        (n,p,w,x)\ H_t\ (n,p,w,y)&\iff x\,B_{p,w}\,y .
+\end{align*}
+All displayed indices other than the data coordinate must agree. In particular, the second part is fixed throughout the family. The two preceding constructions give
+\[
+               H_t\subseteq H_v \quad\Longleftrightarrow\quad t\sqsubseteq v .
+\]
+
+If $t\preceq v$, let $\theta:\mathcal P_t\to\mathcal P_v$ append one fixed valid edge from $t$ to $v$. We obtain a reduction $H_t\to H_v$ by leaving $x$ unchanged and moving the indices as follows.
+\[
+\begin{array}{rcll}
+             p&\longmapsto&\theta(p)& b(p)=t,\\
+             p&\longmapsto&(0,p,t)& b(p)\ne t,\\
+      (n,p,w)&\longmapsto&(n+1,p,w).&
+\end{array}
+\]
+The three images are disjoint. Each index carries the same relation before and after the move, since $V_{\theta(p)}=V_p$ and $a(\theta(p))=a(p)$ in the first line. In particular, there is no need to reduce the restrictions in the third case of \eqref{eq:flags} to any common simpler relation.
+
+All $H_t$ lie in the countable Borel relation $L$ obtained by using $E_{\T}$ on the data in every summand. We specify a compatible Polish topology on $\Omega$, leaving the given topology of the parameter space $X$ untouched. Take the two parts clopen. On the second part a single countable Borel equivalence relation can be made $F_\sigma$ by refining the topology to make its generating group act by homeomorphisms, as in Lemma~\ref{lem:common}. On the first part use the topology of $\Omega_0$ from Section~\ref{sec:paths}. The joint graph from \eqref{eq:simple} is then $F_\sigma$ by Theorem~\ref{th:main} and the $F_\sigma$ assumption on $\sqsubseteq$.
+
+If $U$ is closed and we use \eqref{eq:flags}, refine the first part further to make each $y_i(x)$ continuous and each test $y_i(x)\in U_{b(p)}$ clopen. These refinements involve only countably many Borel maps and sets on the auxiliary space. In the product with $X$, the test $y_i(x)\in U_t$ is closed. Consequently the presence of a loss is open, and the presence of a gain is $F_\sigma$. For fixed common index $p$, the graph condition is
+\[
+ x=y\quad\text{or}\quad
+ \bigl(\text{no loss}\ \text{ and }\
+     (x\,F_{S_{a(p)}}\,y\ \text{ or }\
+      (\text{a gain}\ \text{ and }\ x\,F_{\N}\,y))\bigr).
+\]
+Here the tests use $x$, and both displayed relations imply Turing equivalence. This gives the required joint $F_\sigma$ graph. For arbitrary Borel $U$ the same formula gives a Borel graph.
+
+\subsection{Detecting the labels on a cone}
+
+\begin{proof}[Proof of Theorem~\ref{th:both}]
+Apply Lemma~\ref{lem:common} and then Lemma~\ref{lem:lift} with $c$ as in Section~\ref{sec:analytic}, using $\widehat H_t$ in the latter lemma. In the Borel case the formula of Lemma~\ref{lem:lift} still gives a Borel graph by composition with $\pi$. Denote the resulting relations by $K_t$. Both transfers preserve and reflect inclusion, as one sees by restricting to $Jj(\Omega)$. The small common support and weak universality follow as in Section~\ref{sec:analytic}. When $t\preceq v$, transport the reduction just constructed by $j$ and extend it by the identity off $j(\Omega)$. Calling this extension $h$, use $Jh\pi$ on $D$ and the identity off $D$.
+
+For the converse take the path $p$ of length zero at $t$. Precompose a proposed Borel homomorphism $K_t\to K_v$ finite-to-one on classes with the reduction
+\[
+                x\longmapsto J(j(p,x\oplus d)),\qquad
+                x\in C_{P_{S_t}}(d).
+\]
+We show that the resulting map forces a valid path from $t$ to $v$. We treat at the same time a putative homomorphism from $E_{\T}$ to $K_v$ finite-to-one on classes. Write $P$ for the source reducibility, either $P_{S_t}$ or $\T$.
+
+On a smaller $P$-cone the map takes values in $D$. Indeed, the preimage of $D$ is invariant, and a cone mapped outside would contradict Theorem~\ref{th:classification} since $\D(P)\ne\D(P_{\varnothing})$. Apply $\pi$ to obtain a homomorphism to $\widehat H_v$ still finite-to-one on classes. Give the codes outside $j(\Omega)$ their Borel class labels. Inside, record the part of $\Omega$, the summand index and the applicable case of \eqref{eq:simple} or \eqref{eq:flags}. These labels are Borel and invariant. By Lemma~\ref{lem:cone} the label is constant on a smaller cone. A single class cannot receive the uncountably many classes there. In the equality case the data coordinate would itself be invariant and constant on a further cone, with the same contradiction.
+
+Reading the data in a fixed summand now gives a homomorphism to the indicated relation finite-to-one on classes. The case $F_{\N}$ is excluded by Lemma~\ref{lem:gate}, since $S_t$ is proper and $\D(\T)\ne\D(P_{\N})$. In the middle relation away from its own endpoint, the data miss a Turing cone by \eqref{eq:flags}. This is impossible as well. The data map is countable-to-one on points, and composing with the identity into $E_{\T}$ gives a countable-to-one homomorphism whose range must meet every Turing cone by the range result preceding Corollary~\ref{cor:self}.
+
+Thus the summand is in the first part and its index $q$ satisfies $b(q)=v$. Lemma~\ref{lem:gate} applied to $F_{S_{a(q)}}$ excludes $P=\T$ and forces $S_t=S_{a(q)}$ in the other case. Hence $a(q)=t$. The data lie in $V_q$, so by the second property of the path test the same range argument forces $q$ to be valid. This gives $t\preceq v$.
+
+Finally, the same precomposition at the path of length zero rules out reductions of $K_t$ to $E_{\T}$ and $E_{\TT}$ by Theorem~\ref{th:classification}. For a reduction of $E_{\TT}$ to $K_t$, fix points outside $D$ and map $u\in D$ to $J(0^\frown\pi(u))$, using the singleton classes of $\widehat H_t$ beginning with $0$.
+\end{proof}
+
+\begin{corollary}\label{cor:tests}
+For any coanalytic set $A$ and any $\symbfup{\Sigma}^1_2$ set $B$ in a Polish space $Z$, there is a family as in Theorem~\ref{th:both} on $Z\times\{0,1\}$ with joint $F_\sigma$ graph such that
+\[
+  K_{z,0}\subseteq K_{z,1}\ \Longleftrightarrow\ z\in A,\qquad
+  K_{z,0}\borel K_{z,1}\ \Longleftrightarrow\ z\in B .
+\]
+There are no other comparisons of distinct indices.
+\end{corollary}
+\begin{proof}
+Let $C\subseteq Z\times\Nn$ be closed with projection $Z\setminus A$. In $(Z\times\{0,1\})\sqcup\Nn$ use the sections
+\[
+         U_{z,0}=\{(z,0)\}\sqcup C_z,\qquad
+         U_{z,1}=\{(z,0),(z,1)\}.
+\]
+Their joint graph is closed, and inclusion among them gives exactly the stated partial order. For $B$ use the $\symbfup{\Sigma}^1_2$ quasi-order consisting of the diagonal and the indicated pairs. Apply Theorem~\ref{th:both}.
+\end{proof}
+
+For a Borel family, failure of inclusion is witnessed by a pair of points and hence is analytic. Reducibility has a $\symbfup{\Sigma}^1_2$ upper bound. Indeed, a proposed Borel map into $\X$ is coded by a sequence of Borel codes for the inverse images of the bit tests. Well-foundedness of these codes is coanalytic, and on valid codes failure of reduction is witnessed by two inputs and evaluations of the codes at those inputs. Thus existence of a reduction is a projection of a coanalytic set. Corollary~\ref{cor:tests} attains the two upper bounds independently, even with joint $F_\sigma$ graph.
+
+\section*{Acknowledgment}
+Zirun Nie chose mathematical logic as a research direction and asked for the results to be checked against the original questions and recent work. Astra, an OpenAI assistant working in Codex, selected this problem, developed the proofs, checked the literature and wrote the manuscript. Additional Codex sessions reviewed the arguments, suggested the application to probability kernels and developed the coding of projective quasi-orders and the independent control of inclusion within the interval.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Adams} S. Adams, \href{https://narchives.dimacs.rutgers.edu/archive/Volumes/Vol58.html}{Containment does not imply Borel reducibility}, in \emph{Set Theory, The Hajnal Conference}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci. \textbf{58}, Amer. Math. Soc., 2002, 1--23.
+\bibitem{AK} S. Adams and A. S. Kechris, \href{https://doi.org/10.1090/S0894-0347-00-00341-6}{Linear algebraic groups and countable Borel equivalence relations}, \emph{J. Amer. Math. Soc.} \textbf{13} (2000), 909--943.
+\bibitem{FM} J. Feldman and C. C. Moore, \href{https://doi.org/10.1090/S0002-9947-1977-0578656-4}{Ergodic equivalence relations, cohomology, and von Neumann algebras. I}, \emph{Trans. Amer. Math. Soc.} \textbf{234} (1977), 289--324.
+\bibitem{FKSV} J. Frisch, A. S. Kechris, F. Shinko and Z. Vidny\'anszky, \href{https://arxiv.org/abs/2109.12486v10}{Realizations of countable Borel equivalence relations}, arXiv:2109.12486v10, 2025.
+\bibitem{Gao} S. Gao, \href{https://doi.org/10.1090/S0002-9939-01-06082-8}{Some applications of the Adams--Kechris technique}, \emph{Proc. Amer. Math. Soc.} \textbf{130} (2002), 863--874.
+\bibitem{Kechris} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics \textbf{156}, Springer, 1995.
+\bibitem{Rigidity} B. Kjos-Hanssen, \href{https://arxiv.org/abs/2610.16059v1}{Baire measurable functions induce only the trivial automorphism of the truth-table degrees}, arXiv:2610.16059v1, 2026.
+\bibitem{KH} B. Kjos-Hanssen, \href{https://github.com/bjoernkjoshanssen/martin/tree/1d5f4e90c817d68f1bb496a51b6c5e58f2acfbcd}{Martin's conjecture, the countable-to-one case}, Lean development and proof roadmap, GitHub, commit 1d5f4e90, accessed 15 December 2026.
+\bibitem{Marks} A. S. Marks, \href{https://math.berkeley.edu/~marks/papers/uurt_v5.pdf}{Uniformity, universality, and computability theory}, manuscript dated 22 March 2017, arXiv:1606.01976.
+\bibitem{Martin} D. A. Martin, \href{https://doi.org/10.2307/1971035}{Borel determinacy}, \emph{Ann. of Math.} (2) \textbf{102} (1975), 363--371.
+\bibitem{Steifer} T. Steifer, \href{https://arxiv.org/abs/2612.13960v1}{On the nonuniversality of Turing equivalence}, arXiv:2612.13960v1, 2026.
+\bibitem{Thomas} S. Thomas, \href{https://doi.org/10.1007/s00153-009-0148-0}{Martin's conjecture and strong ergodicity}, \emph{Arch. Math. Logic} \textbf{48} (2009), 749--759.
+\end{thebibliography}
+\end{document}

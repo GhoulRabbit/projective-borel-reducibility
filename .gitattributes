@@ -1,0 +1,4 @@
+paper.pdf binary
+paper.tex -text
+verify.py -text
+SHA256SUMS text eol=lf
