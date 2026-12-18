@@ -28,4 +28,8 @@ Searches of indexed papers and preprints included “Borel bireducibility”, �
 
 Run `python verify.py` with Python 3. The program uses the standard library. It verifies the exact factor 7/16 and recursion threshold, parses 32 finite words and checks 1,154 diagonal requirements through stage four with sample truth tables. It then checks 4,681 finite paths for witness failures and 20,736 monotonicity comparisons on a four-element test set. It verifies the SHA-256 digests of the paper, source and program. The infinite constructions and quantifiers over Borel maps require the arguments in the paper.
 
+The current PDF has 27 A4 pages.
+
+### [Original build](https://github.com/GhoulRabbit/projective-borel-reducibility/tree/7d2d8d0fa64dd768510546d7499e8e358eef6e0c)
+
 The single source compiled in an otherwise empty directory with two runs of `xelatex -no-shell-escape -halt-on-error paper.tex` on TeX Live 2024. The final pass had no unresolved citations, references, missing glyphs or overfull boxes. Extracted layout text matched between the two PDF copies. All 27 A4 pages were rendered for inspection. The PDF embeds Times New Roman regular, italic and bold, with TeX Gyre Termes Math. Ordinary body size is 12 PDF points, baselines are 19 points apart and paragraph transitions add 6 points.
