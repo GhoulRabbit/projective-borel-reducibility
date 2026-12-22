@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · Version 1.0 · 15 December 
 
 [Read the paper](paper.pdf) · [XeLaTeX source](paper.tex) · [Proof scope and checks](verification.md) · [Citation](CITATION.cff)
 
-## Can Borel bireducibility represent every coanalytic or even every Σ¹₂ equivalence relation?
+## Representation by Borel bireducibility
+
+Can Borel bireducibility represent every coanalytic or even every Σ¹₂ equivalence relation?
 
 [Adams and Kechris, §7(iii), p. 941](https://doi.org/10.1090/S0894-0347-00-00341-6) asked this for countable Borel equivalence relations. Their Theorem 2 establishes Σ¹₂-completeness of the set of pairs of codes. The question asks for a single code per input that works against every other input. [Gao, Theorem 3 and p. 873](https://sites.math.unt.edu/~sgao/pub/paper11.pdf) treats analytic equivalence relations and records the coanalytic question.
 
@@ -18,7 +20,9 @@ Each $G_t$ is weakly universal and lies between ordinary truth-table and Turing 
 
 The main construction retains every proposed witness for an edge on a finite path. A datum tests that witness against just the reals it computes. One failed test removes a Turing cone from the allowed data, and the range theorem forces the image of the induced countable-to-one Borel homomorphism to meet that cone. Appending a valid edge to a path preserves all allowed data, including on paths with invalid prefixes.
 
-## How independent are inclusion and Borel reducibility?
+## Inclusion and Borel reducibility
+
+How independent are inclusion and Borel reducibility?
 
 **Theorem 1.4** realizes any Σ¹₂ quasi-order under Borel reducibility while independently prescribing inclusion by any partial order given by inclusion of Borel sections. This covers every inclusion order of an injectively indexed Borel family. The joint graph is Borel, and is $F_\sigma$ when the prescribed partial order is $F_\sigma$ or presented by closed sections with closed joint graph. Corollary 7.1 realizes any coanalytic test for inclusion and any Σ¹₂ test for reducibility on the same pairs, with joint $F_\sigma$ graph.
 
@@ -28,7 +32,7 @@ Each construction can agree with ordinary truth-table equivalence on a common de
 
 **Theorems 3.1 and 4.1** give a decoder for finite lists of classes and a classification of reductions on cones in terms of eventual domination of use bounds. Corollary 1.3 gives Borel incomparability of Turing equivalence with both ordinary truth-table and weak truth-table equivalence.
 
-## 中文问题入口
+## 问题与主要结论
 
 Adams 和 Kechris 在 2000 年论文第 941 页 §7(iii) 问，所有余解析等价关系、甚至所有 Σ¹₂ 等价关系，能否 Borel 归约到可数 Borel 等价关系之间的双向 Borel 归约关系？
 
@@ -50,6 +54,6 @@ Adams 和 Kechris 在 2000 年论文第 941 页 §7(iii) 问，所有余解析�
 
 ## Reproduction
 
-Run XeLaTeX twice on [paper.tex](paper.tex) with Times New Roman, TeX Gyre Termes Math and a standard TeX Live installation. Run `python verify.py` in this directory with Python 3. The program checks finite examples and file digests. The mathematical proofs and the acknowledgment of Astra's role appear in the paper.
+Run XeLaTeX twice on [paper.tex](paper.tex) with Times New Roman, TeX Gyre Termes Math and a standard TeX Live installation. Run `python verify.py` in this directory with Python 3. The program checks finite examples and file digests. The paper contains the proofs and describes the contributions of Astra, an AI assistant from OpenAI.
 
 PDF SHA-256 `3ecb8987861fdba442840fbae7c8df0fc6d5dce1ee76f7f5dd57537b8e2f0326`
