@@ -46,7 +46,7 @@
 \noindent\textbf{Abstract.}
 Borel reducibility realizes every $\symbfup{\Sigma}^1_2$ quasi-order between truth-table and Turing equivalence, answering a question of Adams and Kechris. The realizing family has joint $F_\sigma$ graph and distinct members intersect exactly in truth-table equivalence. Alternatively one can prescribe the inclusion order independently, allowing every inclusion order of an injectively indexed Borel family. All the relations are weakly universal and can agree on a common dense $G_\delta$ set conull for any prescribed countable family of probability measures. We extend a decoding argument of Steifer and Kjos-Hanssen to finite lists of classes and classify reductions on cones by eventual domination of use bounds. To represent a projective comparison we retain every proposed witness but test it only against reals computed by the input. A failed witness excludes a Turing cone that the range of the resulting countable-to-one Borel homomorphism must meet.
 
-\section{Two orders on equivalence relations}
+\section{Borel reducibility and inclusion of equivalence relations}
 
 If $E\subseteq F$, the identity sends $E$-equivalent points to $F$-equivalent points. It may identify many distinct $E$-classes. Can a different map keep these classes apart? We consider this question between two familiar equivalence relations on Cantor space $\X$. A truth-table computation specifies its finite list of queries before reading any answers. A Turing computation can use the answers to decide where to look next.
 
@@ -192,7 +192,7 @@ On the orthogonal complement of the constants the column action therefore splits
 On the event in the statement the absolute difference is at least $3/8$. Since $(252/4096)(8/3)^2=7/16$, the estimate follows.
 \end{proof}
 
-\subsection{Predicting the programs}
+\subsection{Recovery of a fixed real from image classes}
 
 Fix $b$. We first recover the bits of $b$ from every image class of $b\oplus z$ for almost every $z$. At this stage $b$ is held fixed in all the measure estimates.
 
@@ -293,7 +293,7 @@ The following conditions are equivalent.
 In particular, the comparison in \emph{(3)} is symmetric. When \emph{(1)} holds, a reduction as in \emph{(3)} can be chosen to take values in any prescribed $Q$-cone.
 \end{theorem}
 
-\subsection{Changing the bound}
+\subsection{Dependence on the bound}
 
 For a countable ideal $\A$, fix an enumeration $(a_j)_{j\in\N}$ and put
 \[
@@ -536,7 +536,7 @@ On the range transfer $H_t$ by $j$. In the complement identify all pairs $(z,m)$
 Suppose that the original joint graph is $F_\sigma$. Remove the diagonal, then intersect each closed piece of the resulting $F_\sigma$ set with the graph of $r\mapsto g\cdot r$ in the last two coordinates, for each $g\in\Gamma$. Transfer each resulting piece by $(t,r,s)\mapsto(t,j(r),j(s))$ and take its ambient closure. If one of the limiting second coordinates has infinitely many ones, its code belongs to the range of $j$. Its inverse images converge, and then so do those of the other codes by continuity of $g$ or $g^{-1}$. Thus the limit was already in the piece. All other limits have common $z$ and two markers with finitely many ones. In the alternative case $\rho(z)=\iota(t)$ passes to the limit. The rule in the complement therefore covers all added pairs. This gives the joint $F_\sigma$ assertion. In the Borel case transfer by $j$ is Borel directly.
 \end{proof}
 
-\subsection{Testing a path by the data it carries}\label{sec:paths}
+\subsection{Path tests from coded data}\label{sec:paths}
 
 Fix a nonempty Polish space $X$ and a $\symbfup{\Sigma}^1_2$ quasi-order $\preceq$ on $X$. Choose a Borel set $R\subseteq X^2\times(\X)^2$ so that
 \begin{equation}\label{eq:certificate}
@@ -717,7 +717,7 @@ Their joint graph is closed, and inclusion among them gives exactly the stated p
 For a Borel family, failure of inclusion is witnessed by a pair of points and hence is analytic. Reducibility has a $\symbfup{\Sigma}^1_2$ upper bound. Indeed, a proposed Borel map into $\X$ is coded by a sequence of Borel codes for the inverse images of the bit tests. Well-foundedness of these codes is coanalytic, and on valid codes failure of reduction is witnessed by two inputs and evaluations of the codes at those inputs. Thus existence of a reduction is a projection of a coanalytic set. Corollary~\ref{cor:tests} attains the two upper bounds independently, even with joint $F_\sigma$ graph.
 
 \section*{Acknowledgment}
-Zirun Nie chose mathematical logic as a research direction and asked for the results to be checked against the original questions and recent work. Astra, an OpenAI assistant working in Codex, selected this problem, developed the proofs, checked the literature and wrote the manuscript. Additional Codex sessions reviewed the arguments, suggested the application to probability kernels and developed the coding of projective quasi-orders and the independent control of inclusion within the interval.
+I chose mathematical logic as a research direction and asked for the results to be checked against the original questions and recent work. Astra, an AI assistant from OpenAI, selected this problem, developed the proofs, checked the literature and wrote the manuscript. Additional Codex sessions reviewed the arguments, suggested the application to probability kernels and developed the coding of projective quasi-orders and the independent control of inclusion within the interval.
 
 \begin{thebibliography}{99}
 \raggedright

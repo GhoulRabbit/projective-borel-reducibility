@@ -52,4 +52,4 @@ Adams 和 Kechris 在 2000 年论文第 941 页 §7(iii) 问，所有余解析�
 
 Run XeLaTeX twice on [paper.tex](paper.tex) with Times New Roman, TeX Gyre Termes Math and a standard TeX Live installation. Run `python verify.py` in this directory with Python 3. The program checks finite examples and file digests. The mathematical proofs and the acknowledgment of Astra's role appear in the paper.
 
-PDF SHA-256 `948fd908530ced1dedeee200132c6eecedd26182c73e647fafd947ea4eeee00d`
+PDF SHA-256 `3ecb8987861fdba442840fbae7c8df0fc6d5dce1ee76f7f5dd57537b8e2f0326`
